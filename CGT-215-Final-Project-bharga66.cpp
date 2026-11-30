@@ -55,6 +55,18 @@ int main()
 	world.AddPhysicsBody(cannon);
     cannon.setStatic(true);
 
+	//Make the bird
+	Texture birdTexture;
+
+    if (!birdTexture.loadFromFile("Red.png"))
+    {
+        cout << "Failed to load bird image!" << endl;
+        return -1;
+    }
+
+	PhysicsSprite bird;
+	bird.setStatic(true);
+	bool drawingBird = false;
 
     // Load pig texture
     Texture pigTexture;
@@ -64,6 +76,7 @@ int main()
         cout << "Failed to load pig image!" << endl;
         return -1;
     }
+
 
     // Create pigs
     PhysicsSprite pig1;
@@ -126,6 +139,15 @@ int main()
             cannon.setCenter(newPos);
         }
 
+        if (Keyboard::isKeyPressed(Keyboard::Space) &&
+            !drawingBird) {
+            drawingBird = true;
+            bird.setTexture(birdTexture);
+            bird.setCenter(cannon.getCenter());
+            bird.setVelocity(Vector2f(0.5, 0));
+            world.AddPhysicsBody(bird);
+        }
+
         // Draw everything
         window.clear();
 
@@ -139,6 +161,7 @@ int main()
         window.draw(pig4);
         window.draw(pig5);
 		window.draw(cannon);
+        window.draw(bird);
 
         window.display();
     }
