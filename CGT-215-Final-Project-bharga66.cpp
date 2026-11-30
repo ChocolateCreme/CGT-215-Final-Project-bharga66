@@ -65,7 +65,6 @@ int main()
     }
 
 	PhysicsSprite bird;
-	bird.setStatic(true);
 	bool drawingBird = false;
 
     // Load pig texture
