@@ -1,6 +1,7 @@
-#include <iostream>
 #include <SFML/Graphics.hpp>
+#include <SFML/Audio.hpp>
 #include <SFPhysics.h>
+#include <iostream>
 
 using namespace sf;
 using namespace std;
@@ -40,23 +41,23 @@ int main()
     world.AddPhysicsBody(floor);
 
     // Make the cannon
-	Texture cannonTexture;
+    Texture cannonTexture;
 
-	if (!cannonTexture.loadFromFile("Cannon.png"))
-	{
-		cout << "Failed to load cannon image!" << endl;
-		return -1;
-	}
+    if (!cannonTexture.loadFromFile("Cannon.png"))
+    {
+        cout << "Failed to load cannon image!" << endl;
+        return -1;
+    }
 
 
-	PhysicsSprite cannon;
-	cannon.setTexture(cannonTexture);
-	cannon.setCenter(Vector2f(60, 275));
-	world.AddPhysicsBody(cannon);
+    PhysicsSprite cannon;
+    cannon.setTexture(cannonTexture);
+    cannon.setCenter(Vector2f(60, 275));
+    world.AddPhysicsBody(cannon);
     cannon.setStatic(true);
 
-	//Make the bird
-	Texture birdTexture;
+    //Make the bird
+    Texture birdTexture;
 
     if (!birdTexture.loadFromFile("Red.png"))
     {
@@ -64,8 +65,10 @@ int main()
         return -1;
     }
 
-	PhysicsSprite bird;
-	bool drawingBird = false;
+    // Create 5 birds
+    vector<PhysicsSprite> birds(5);
+    int currentBird = 0;
+	bool birdLaunched = false;
 
     // Load pig texture
     Texture pigTexture;
@@ -119,7 +122,7 @@ int main()
             }
         }
 
-		// Update the physics world
+        // Update the physics world
         Time currentTime(clock.getElapsedTime());
         Time deltaTime(currentTime - lastTime);
         int deltaTimeMS(deltaTime.asMilliseconds());
@@ -128,23 +131,33 @@ int main()
             lastTime = currentTime;
         }
 
-		if (Keyboard::isKeyPressed(Keyboard::Up)) {
-			Vector2f newPos(cannon.getCenter().x, cannon.getCenter().y - 0.25);
-			cannon.setCenter(newPos);
-		}
+        if (Keyboard::isKeyPressed(Keyboard::Up)) {
+            Vector2f newPos(cannon.getCenter().x, cannon.getCenter().y - 0.25);
+            cannon.setCenter(newPos);
+        }
 
         if (Keyboard::isKeyPressed(Keyboard::Down)) {
             Vector2f newPos(cannon.getCenter().x, cannon.getCenter().y + 0.25);
             cannon.setCenter(newPos);
         }
 
-        if (Keyboard::isKeyPressed(Keyboard::Space) &&
-            !drawingBird) {
-            drawingBird = true;
-            bird.setTexture(birdTexture);
-            bird.setCenter(cannon.getCenter());
-            bird.setVelocity(Vector2f(0.5, 0));
-            world.AddPhysicsBody(bird);
+        if (Keyboard::isKeyPressed(Keyboard::Space)) {
+
+            if (!birdLaunched && currentBird < 5) {
+
+                birds[currentBird].setTexture(birdTexture);
+                birds[currentBird].setCenter(cannon.getCenter());
+                birds[currentBird].setVelocity(Vector2f(0.5, 0));
+
+                world.AddPhysicsBody(birds[currentBird]);
+
+                currentBird++;
+            }
+
+            birdLaunched = true;
+        }
+        else {
+            birdLaunched = false;
         }
 
         // Draw everything
@@ -159,8 +172,10 @@ int main()
         window.draw(pig3);
         window.draw(pig4);
         window.draw(pig5);
-		window.draw(cannon);
-        window.draw(bird);
+        window.draw(cannon);
+        for (int i = 0; i < 5; i++) {
+            window.draw(birds[i]);
+        }
 
         window.display();
     }
