@@ -26,6 +26,14 @@ int main()
 
     Sprite backgroundSprite(backgroundTexture);
 
+	//Load the background music
+    Music angrybirdsmusic;
+    if (!angrybirdsmusic.openFromFile("AngryBirds.ogg")) {
+        cout << "Failed to load background music! ";
+        exit(6);
+    }
+    angrybirdsmusic.play();
+
     // Create ceiling
     PhysicsRectangle ceiling;
     ceiling.setSize(Vector2f(965, 10));
@@ -68,7 +76,7 @@ int main()
     // Create 5 birds
     vector<PhysicsSprite> birds(5);
     int currentBird = 0;
-	bool birdLaunched = false;
+    bool birdLaunched = false;
 
     // Load pig texture
     Texture pigTexture;
@@ -105,6 +113,7 @@ int main()
     pig5.setTexture(pigTexture);
     pig5.setCenter(Vector2f(600, 60));
     world.AddPhysicsBody(pig5);
+
 
     // Game loop
     Clock clock;
