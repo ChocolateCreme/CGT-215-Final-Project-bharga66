@@ -14,6 +14,7 @@ int main()
 
     // Create the physics world
     World world(Vector2f(0, 0.5));
+	int birdCount = 5;
 
     // Load background image
     Texture backgroundTexture;
@@ -26,7 +27,7 @@ int main()
 
     Sprite backgroundSprite(backgroundTexture);
 
-	//Load the background music
+    //Load the background music
     Music angrybirdsmusic;
     if (!angrybirdsmusic.openFromFile("AngryBirds.ogg")) {
         cout << "Failed to load background music! ";
@@ -114,6 +115,12 @@ int main()
     pig5.setCenter(Vector2f(600, 60));
     world.AddPhysicsBody(pig5);
 
+    // Create a font
+    Font arialfont;
+    if (!arialfont.loadFromFile("arial.ttf")) {
+        cout << "Could not load font." << endl;
+        exit(3);
+    }
 
     // Game loop
     Clock clock;
@@ -161,6 +168,7 @@ int main()
                 world.AddPhysicsBody(birds[currentBird]);
 
                 currentBird++;
+				birdCount = 5 - currentBird;
             }
 
             birdLaunched = true;
@@ -185,6 +193,30 @@ int main()
         for (int i = 0; i < 5; i++) {
             window.draw(birds[i]);
         }
+
+        Text birdCountText1;
+        birdCountText1.setString("Birds Left: ");
+        birdCountText1.setFont(arialfont);
+        birdCountText1.setPosition(20, 20);
+        birdCountText1.setFillColor(Color::Black);
+        window.draw(birdCountText1);
+
+        Text birdCountText2;
+        birdCountText2.setString(to_string(birdCount));
+        birdCountText2.setFont(arialfont);
+		birdCountText2.setPosition(20, 60);
+		birdCountText2.setFillColor(Color::Black);
+        window.draw(birdCountText2);
+
+		if (birdCount == 0 && currentBird == 5) {
+			Text gameOverText;
+			gameOverText.setFont(arialfont);
+			gameOverText.setString("GAME OVER");
+			gameOverText.setPosition(400, 300);
+			gameOverText.setFillColor(Color::Red);
+			window.draw(gameOverText);
+			angrybirdsmusic.stop();
+		}
 
         window.display();
     }
