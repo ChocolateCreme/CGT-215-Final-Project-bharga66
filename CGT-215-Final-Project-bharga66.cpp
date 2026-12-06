@@ -15,6 +15,7 @@ int main()
     // Create the physics world
     World world(Vector2f(0, 0.5));
 	int birdCount = 5;
+    int pigsRemaining = 5;
 
     // Load background image
     Texture backgroundTexture;
@@ -115,6 +116,12 @@ int main()
     pig5.setCenter(Vector2f(600, 60));
     world.AddPhysicsBody(pig5);
 
+    bool pig1Counted = false;
+    bool pig2Counted = false;
+    bool pig3Counted = false;
+    bool pig4Counted = false;
+    bool pig5Counted = false;
+
     // Create a font
     Font arialfont;
     if (!arialfont.loadFromFile("arial.ttf")) {
@@ -177,6 +184,41 @@ int main()
             birdLaunched = false;
         }
 
+        if (!pig1Counted &&
+            (pig1.getCenter().x > 965 || pig1.getCenter().x < 0 ||
+                pig1.getCenter().y > 620 || pig1.getCenter().y < 0)) {
+            pigsRemaining--;
+            pig1Counted = true;
+        }
+
+        if (!pig2Counted &&
+            (pig2.getCenter().x > 965 || pig2.getCenter().x < 0 ||
+                pig2.getCenter().y > 620 || pig2.getCenter().y < 0)) {
+            pigsRemaining--;
+            pig2Counted = true;
+        }
+
+        if (!pig3Counted &&
+            (pig3.getCenter().x > 965 || pig3.getCenter().x < 0 ||
+                pig3.getCenter().y > 620 || pig3.getCenter().y < 0)) {
+            pigsRemaining--;
+            pig3Counted = true;
+        }
+
+        if (!pig4Counted &&
+            (pig4.getCenter().x > 965 || pig4.getCenter().x < 0 ||
+                pig4.getCenter().y > 620 || pig4.getCenter().y < 0)) {
+            pigsRemaining--;
+            pig4Counted = true;
+        }
+
+        if (!pig5Counted &&
+            (pig5.getCenter().x > 965 || pig5.getCenter().x < 0 ||
+                pig5.getCenter().y > 620 || pig5.getCenter().y < 0)) {
+            pigsRemaining--;
+            pig5Counted = true;
+        }
+
         // Draw everything
         window.clear();
 
@@ -194,6 +236,30 @@ int main()
             window.draw(birds[i]);
         }
 
+        Text InfoText;
+        InfoText.setString("Push all the pigs using the birds off the screen to win!");
+        InfoText.setFont(arialfont);
+        InfoText.setPosition(175, 480);
+        InfoText.setFillColor(Color::White);
+		InfoText.setCharacterSize(25);
+        window.draw(InfoText);
+
+        Text ArrowText;
+        ArrowText.setString("Use the up & down arrow keys to move the cannon up or down.");
+        ArrowText.setFont(arialfont);
+        ArrowText.setPosition(120, 520);
+        ArrowText.setFillColor(Color::White);
+        ArrowText.setCharacterSize(25);
+        window.draw(ArrowText);
+
+        Text SpaceText;
+        SpaceText.setString("Press SPACE to launch a bird.");
+        SpaceText.setFont(arialfont);
+        SpaceText.setPosition(300, 560);
+        SpaceText.setFillColor(Color::White);
+        SpaceText.setCharacterSize(25);
+        window.draw(SpaceText);
+
         Text birdCountText1;
         birdCountText1.setString("Birds Left: ");
         birdCountText1.setFont(arialfont);
@@ -208,13 +274,38 @@ int main()
 		birdCountText2.setFillColor(Color::Black);
         window.draw(birdCountText2);
 
+        Text pigCountText1;
+        pigCountText1.setFont(arialfont);
+        pigCountText1.setString("Pigs Remaining: ");
+        pigCountText1.setPosition(700, 20);
+        pigCountText1.setFillColor(Color::Black);
+
+        Text pigCountText2;
+        pigCountText2.setFont(arialfont);
+        pigCountText2.setString(to_string(pigsRemaining));
+        pigCountText2.setPosition(700, 60);
+        pigCountText2.setFillColor(Color::Black);
+
+        window.draw(pigCountText1);
+        window.draw(pigCountText2);
+
 		if (birdCount == 0 && currentBird == 5) {
 			Text gameOverText;
 			gameOverText.setFont(arialfont);
-			gameOverText.setString("GAME OVER");
+			gameOverText.setString("GAME OVER!");
 			gameOverText.setPosition(400, 300);
 			gameOverText.setFillColor(Color::Red);
 			window.draw(gameOverText);
+			angrybirdsmusic.stop();
+		}
+
+        if (pigsRemaining == 0) {
+            Text winText;
+            winText.setFont(arialfont);
+            winText.setString("YOU WIN!");
+            winText.setPosition(400, 300);
+            winText.setFillColor(Color::Green);
+            window.draw(winText);
 			angrybirdsmusic.stop();
 		}
 
