@@ -158,14 +158,19 @@ int main()
         }
 
         // This is to move the cannon up and down using up and down arrow keys
+        // Move the cannon up and down while keeping it inside the screen
         if (Keyboard::isKeyPressed(Keyboard::Up)) {
-            Vector2f newPos(cannon.getCenter().x, cannon.getCenter().y - 0.25);
-            cannon.setCenter(newPos);
+            if (cannon.getCenter().y > 0 + cannon.getGlobalBounds().height / 2) {
+                Vector2f newPos(cannon.getCenter().x, cannon.getCenter().y - 1);
+                cannon.setCenter(newPos);
+            }
         }
 
         if (Keyboard::isKeyPressed(Keyboard::Down)) {
-            Vector2f newPos(cannon.getCenter().x, cannon.getCenter().y + 0.25);
-            cannon.setCenter(newPos);
+            if (cannon.getCenter().y < 620 - cannon.getGlobalBounds().height / 2) {
+                Vector2f newPos(cannon.getCenter().x, cannon.getCenter().y + 1);
+                cannon.setCenter(newPos);
+            }
         }
 
 		// This is to launch the birds using the space bar and also to check if a bird has been launched
